@@ -113,6 +113,7 @@ if (form) {
         body:    JSON.stringify({ name, email, subject, message }),
       });
       if (!res.ok) throw new Error();
+      trackLead('contact_page', subject);
       btn.textContent   = 'Message Sent!';
       btn.style.cssText = 'background:#2ecc71;border-color:#2ecc71;color:#fff';
       form.reset();
