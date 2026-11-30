@@ -1,0 +1,306 @@
+From 1fb33793a943560e4473b9886611817ff36eed56 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 30 Nov 2026 09:45:48 -0600
+Subject: [PATCH] Polish type, layout width, section rhythm, and film cards
+
+- About: bio text 13px #444 -> 16px #2e2e2e (light theme #333), line-height 1.75
+- Fonts: drop Oswald; headings/labels now use Inter (700 weight added).
+  Two families site-wide: Bebas Neue (display) + Inter
+- Rhythm: section padding 100px -> clamp(64px, 7vw, 96px); section header
+  gap 60px -> 48px; reel band capped at min(72vh, 56.25vw) instead of 100vh
+- Width: --container-max 1180px -> 1320px
+- Film cards: role billing (from the acting resume) + "View on IMDb" appear
+  on hover and keyboard focus; role always visible on touch screens;
+  focus ring added; respects reduced motion
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017wrkcCbf1m47F73bsZqp1s
+---
+ coaching.html  |  2 +-
+ hotpot.html    |  2 +-
+ index.html     |  9 ++++++-
+ privacy.html   |  2 +-
+ styles.css     | 70 ++++++++++++++++++++++++++++++++++++++++++--------
+ tech.html      |  2 +-
+ terms.html     |  2 +-
+ workshops.html |  2 +-
+ 8 files changed, 73 insertions(+), 18 deletions(-)
+
+diff --git a/coaching.html b/coaching.html
+index bfaa00e..6c88ea5 100644
+--- a/coaching.html
++++ b/coaching.html
+@@ -20,7 +20,7 @@
+   <link rel="apple-touch-icon" href="images/transparent-me.png" />
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Oswald:wght@300;400;600;700&display=swap" rel="stylesheet" />
++  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+   <link rel="stylesheet" href="styles.css" />
+   <style>
+     /* Hero */
+diff --git a/hotpot.html b/hotpot.html
+index e4f8e34..ba253f5 100644
+--- a/hotpot.html
++++ b/hotpot.html
+@@ -20,7 +20,7 @@
+   <link rel="apple-touch-icon" href="images/transparent-me.png" />
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Oswald:wght@300;400;600;700&display=swap" rel="stylesheet" />
++  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+   <link rel="stylesheet" href="styles.css" />
+   <style>
+     .hpc-hero {
+diff --git a/index.html b/index.html
+index 8a7567c..21ee5cf 100644
+--- a/index.html
++++ b/index.html
+@@ -28,7 +28,7 @@
+   <link rel="apple-touch-icon" href="images/transparent-me.png" />
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Oswald:wght@300;400;600;700&display=swap" rel="stylesheet" />
++  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+   <link rel="stylesheet" href="styles.css" />
+ </head>
+ <body>
+@@ -212,6 +212,7 @@
+               <p class="film-card__year">2022</p>
+               <h3 class="film-card__title">Lucky Doug</h3>
+               <p class="film-card__type">Film</p>
++              <p class="film-card__role"><span class="film-card__role-name">Co-Star</span><span class="film-card__cta">View on IMDb &#8599;</span></p>
+             </div>
+           </a>
+ 
+@@ -223,6 +224,7 @@
+               <p class="film-card__year">2021</p>
+               <h3 class="film-card__title">Night on Sixth</h3>
+               <p class="film-card__type">Film</p>
++              <p class="film-card__role"><span class="film-card__role-name">Co-Star</span><span class="film-card__cta">View on IMDb &#8599;</span></p>
+             </div>
+           </a>
+ 
+@@ -234,6 +236,7 @@
+               <p class="film-card__year">2018</p>
+               <h3 class="film-card__title">Call Me Brother</h3>
+               <p class="film-card__type">Film</p>
++              <p class="film-card__role"><span class="film-card__role-name">Co-Star</span><span class="film-card__cta">View on IMDb &#8599;</span></p>
+             </div>
+           </a>
+ 
+@@ -245,6 +248,7 @@
+               <p class="film-card__year">2018</p>
+               <h3 class="film-card__title">Segs</h3>
+               <p class="film-card__type">TV Series</p>
++              <p class="film-card__role"><span class="film-card__role-name">Lead</span><span class="film-card__cta">View on IMDb &#8599;</span></p>
+             </div>
+           </a>
+ 
+@@ -256,6 +260,7 @@
+               <p class="film-card__year">2016</p>
+               <h3 class="film-card__title">Crunch Time</h3>
+               <p class="film-card__type">TV Series</p>
++              <p class="film-card__role"><span class="film-card__role-name">Supporting</span><span class="film-card__cta">View on IMDb &#8599;</span></p>
+             </div>
+           </a>
+ 
+@@ -267,6 +272,7 @@
+               <p class="film-card__year">2015</p>
+               <h3 class="film-card__title">7 Chinese Brothers</h3>
+               <p class="film-card__type">Film</p>
++              <p class="film-card__role"><span class="film-card__role-name">Supporting</span><span class="film-card__cta">View on IMDb &#8599;</span></p>
+             </div>
+           </a>
+ 
+@@ -278,6 +284,7 @@
+               <p class="film-card__year">2012</p>
+               <h3 class="film-card__title">Somebody Up There Likes Me</h3>
+               <p class="film-card__type">Film</p>
++              <p class="film-card__role"><span class="film-card__role-name">Supporting</span><span class="film-card__cta">View on IMDb &#8599;</span></p>
+             </div>
+           </a>
+ 
+diff --git a/privacy.html b/privacy.html
+index 9a684c6..0885476 100644
+--- a/privacy.html
++++ b/privacy.html
+@@ -11,7 +11,7 @@
+   <link rel="icon" type="image/png" href="images/transparent-me.png" />
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Oswald:wght@300;400;600;700&display=swap" rel="stylesheet" />
++  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+   <link rel="stylesheet" href="styles.css" />
+   <style>
+     .privacy-wrap { max-width: 680px; margin: 0 auto; padding: 120px 24px 80px; }
+diff --git a/styles.css b/styles.css
+index 6ea4a50..403bf58 100644
+--- a/styles.css
++++ b/styles.css
+@@ -16,12 +16,13 @@
+   --red: #c0392b;
+ 
+   --font-display: 'Bebas Neue', sans-serif;
+-  --font-heading: 'Oswald', sans-serif;
++  /* Two families only: Bebas Neue for display, Inter for everything else. */
++  --font-heading: 'Inter', sans-serif;
+   --font-body: 'Inter', sans-serif;
+ 
+   --nav-height: 72px;
+-  --container-max: 1180px;
+-  --section-pad: 100px;
++  --container-max: 1320px;
++  --section-pad: clamp(64px, 7vw, 96px);
+ }
+ 
+ /* ── Reset ── */
+@@ -122,7 +123,7 @@ ul { list-style: none; }
+   margin-bottom: 32px;
+ }
+ .section__title--light { color: var(--white); }
+-.section__header { margin-bottom: 60px; }
++.section__header { margin-bottom: 48px; }
+ .section__header--center { text-align: center; }
+ 
+ /* ============================================
+@@ -428,10 +429,10 @@ ul { list-style: none; }
+ }
+ .about__image-wrap:hover .about__headshot { filter: grayscale(0%); }
+ .about__bio {
+-  font-size: 13px;
+-  line-height: 1.8;
++  font-size: 16px;
++  line-height: 1.75;
+   margin-bottom: 16px;
+-  color: #444;
++  color: #2e2e2e;
+ }
+ .about__bio:last-of-type { margin-bottom: 28px; }
+ 
+@@ -537,9 +538,10 @@ ul { list-style: none; }
+   background: #000;
+ }
+ 
+-/* Landscape: full-screen cover — video fills viewport, slight crop is fine */
++/* Landscape: wide cinematic band — video covers the band, slight crop is fine.
++   Capped below a full screen so the page keeps moving. */
+ @media (orientation: landscape) {
+-  .reel { height: 100vh; }
++  .reel { --reel-h: min(72vh, 56.25vw); height: var(--reel-h); min-height: 360px; }
+   .reel__player-wrap {
+     position: absolute;
+     inset: 0;
+@@ -553,7 +555,7 @@ ul { list-style: none; }
+     transform: translate(-50%, -50%);
+     min-width: 100%;
+     min-height: 100%;
+-    width: calc(100vh * 16 / 9);
++    width: calc(max(var(--reel-h), 360px) * 16 / 9);
+     height: calc(100vw * 9 / 16);
+   }
+ }
+@@ -1205,6 +1207,52 @@ ul { list-style: none; }
+   text-transform: uppercase;
+ }
+ 
++/* Role + IMDb link: revealed on hover or keyboard focus, always shown on touch */
++.film-card__role {
++  display: grid;
++  grid-template-rows: 0fr 0fr;
++  opacity: 0;
++  transition: grid-template-rows 0.25s ease, opacity 0.25s ease, margin 0.25s ease;
++  font-family: var(--font-heading);
++  text-transform: uppercase;
++  letter-spacing: 0.08em;
++}
++.film-card__role > span { overflow: hidden; display: block; }
++.film-card__role-name {
++  font-size: 11px;
++  font-weight: 700;
++  color: var(--white);
++}
++.film-card__cta {
++  font-size: 9px;
++  font-weight: 600;
++  color: var(--accent);
++}
++.film-card:hover .film-card__role,
++.film-card:focus-visible .film-card__role {
++  grid-template-rows: 1fr 1fr;
++  opacity: 1;
++  margin-top: 6px;
++}
++.film-card__overlay { transition: background 0.25s ease; }
++.film-card:hover .film-card__overlay,
++.film-card:focus-visible .film-card__overlay {
++  background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.15) 100%);
++}
++.film-card:focus-visible {
++  outline: 2px solid var(--accent);
++  outline-offset: 2px;
++  border-color: var(--accent);
++}
++.film-card:focus-visible .film-card__imdb-badge { opacity: 1; }
++@media (hover: none) {
++  .film-card__role { grid-template-rows: 1fr 0fr; opacity: 1; margin-top: 4px; }
++  .film-card__cta { display: none !important; }
++}
++@media (prefers-reduced-motion: reduce) {
++  .film-card, .film-card__role, .film-card__overlay { transition: none; }
++}
++
+ /* ── As Seen On: equal 3-column grid ── */
+ .press-feat__grid {
+   display: grid;
+@@ -1932,7 +1980,7 @@ button:focus:not(:focus-visible) { outline: none; }
+ [data-theme="light"] .nav__links.open .nav__dropdown-link { color: #111; }
+ 
+ /* About */
+-[data-theme="light"] .about__bio { color: #555; }
++[data-theme="light"] .about__bio { color: #333; }
+ [data-theme="light"] .show__card {
+   border-color: rgba(0,0,0,0.1);
+   background: #fff;
+diff --git a/tech.html b/tech.html
+index 2efc67b..5c534db 100644
+--- a/tech.html
++++ b/tech.html
+@@ -20,7 +20,7 @@
+   <link rel="apple-touch-icon" href="images/transparent-me.png" />
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Oswald:wght@300;400;600;700&display=swap" rel="stylesheet" />
++  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+   <link rel="stylesheet" href="styles.css" />
+   <style>
+     .tech-hero {
+diff --git a/terms.html b/terms.html
+index af3376e..545d1a0 100644
+--- a/terms.html
++++ b/terms.html
+@@ -11,7 +11,7 @@
+   <link rel="icon" type="image/png" href="images/transparent-me.png" />
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Oswald:wght@300;400;600;700&display=swap" rel="stylesheet" />
++  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+   <link rel="stylesheet" href="styles.css" />
+   <style>
+     .privacy-wrap { max-width: 680px; margin: 0 auto; padding: 120px 24px 80px; }
+diff --git a/workshops.html b/workshops.html
+index 9fdc42d..9cb7f00 100644
+--- a/workshops.html
++++ b/workshops.html
+@@ -20,7 +20,7 @@
+   <link rel="apple-touch-icon" href="images/transparent-me.png" />
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Oswald:wght@300;400;600;700&display=swap" rel="stylesheet" />
++  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+   <link rel="stylesheet" href="styles.css" />
+   <style>
+     .ws-hero {
+-- 
+2.43.0
+

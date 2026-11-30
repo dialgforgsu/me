@@ -438,6 +438,32 @@ ul { list-style: none; }
 
 /* ── Shows sidebar ── */
 .about__shows { }
+
+/* Wide screens: bigger, equal-height columns */
+@media (min-width: 1280px) {
+  .about > .container { max-width: 1600px; }
+  .about__grid { align-items: stretch; }
+
+  /* Headshot keeps its native 2:3 shape, and grows if the text is taller */
+  .about__image-wrap { display: flex; flex-direction: column; }
+  .about__headshot { flex: 1 0 auto; aspect-ratio: 2/3; }
+
+  /* Shows don't set the row height; the list scrolls inside the column */
+  .about__shows { position: relative; }
+  .about__shows-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .about__shows .shows__sidebar {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
 .shows__sidebar {
   display: flex;
   flex-direction: column;
