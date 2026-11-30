@@ -547,6 +547,7 @@
       })
       .then(function (r) {
         if (!r.ok) throw new Error('fail');
+        trackLead('chatbot', payload.subject);
         btn.textContent = 'Message Sent!';
         btn.classList.add('chatbot__form-submit--success');
         form.reset();

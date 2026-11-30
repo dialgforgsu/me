@@ -46,6 +46,14 @@ function upcomingShows(shows) {
   return shows.filter(function (s) { return new Date(s.end || s.start).getTime() > now; });
 }
 
+// Reports a successful contact-form send to Google Analytics as a lead. Only the
+// form and subject category are sent, never the visitor's name, email or message.
+// GA attaches the page and traffic source itself.
+function trackLead(form, subject) {
+  if (typeof gtag !== 'function') return;
+  gtag('event', 'generate_lead', { form_name: form, lead_subject: subject || 'none' });
+}
+
 // Visitor counter (Supabase RPC). The anon key is public by design; the database
 // only exposes the counter functions to it. To move the counter to another
 // project, change these two values (see supabase/README.md).

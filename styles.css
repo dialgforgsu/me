@@ -16,12 +16,13 @@
   --red: #c0392b;
 
   --font-display: 'Bebas Neue', sans-serif;
-  --font-heading: 'Oswald', sans-serif;
+  /* Two families only: Bebas Neue for display, Inter for everything else. */
+  --font-heading: 'Inter', sans-serif;
   --font-body: 'Inter', sans-serif;
 
   --nav-height: 72px;
-  --container-max: 1180px;
-  --section-pad: 100px;
+  --container-max: 1320px;
+  --section-pad: clamp(64px, 7vw, 96px);
 }
 
 /* ── Reset ── */
@@ -122,7 +123,7 @@ ul { list-style: none; }
   margin-bottom: 32px;
 }
 .section__title--light { color: var(--white); }
-.section__header { margin-bottom: 60px; }
+.section__header { margin-bottom: 48px; }
 .section__header--center { text-align: center; }
 
 /* ============================================
@@ -428,10 +429,10 @@ ul { list-style: none; }
 }
 .about__image-wrap:hover .about__headshot { filter: grayscale(0%); }
 .about__bio {
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.75;
   margin-bottom: 16px;
-  color: #444;
+  color: #2e2e2e;
 }
 .about__bio:last-of-type { margin-bottom: 28px; }
 
@@ -537,9 +538,10 @@ ul { list-style: none; }
   background: #000;
 }
 
-/* Landscape: full-screen cover — video fills viewport, slight crop is fine */
+/* Landscape: wide cinematic band — video covers the band, slight crop is fine.
+   Capped below a full screen so the page keeps moving. */
 @media (orientation: landscape) {
-  .reel { height: 100vh; }
+  .reel { --reel-h: min(72vh, 56.25vw); height: var(--reel-h); min-height: 360px; }
   .reel__player-wrap {
     position: absolute;
     inset: 0;
@@ -553,7 +555,7 @@ ul { list-style: none; }
     transform: translate(-50%, -50%);
     min-width: 100%;
     min-height: 100%;
-    width: calc(100vh * 16 / 9);
+    width: calc(max(var(--reel-h), 360px) * 16 / 9);
     height: calc(100vw * 9 / 16);
   }
 }
@@ -1203,6 +1205,52 @@ ul { list-style: none; }
   font-family: var(--font-heading);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+/* Role + IMDb link: revealed on hover or keyboard focus, always shown on touch */
+.film-card__role {
+  display: grid;
+  grid-template-rows: 0fr 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.25s ease, opacity 0.25s ease, margin 0.25s ease;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.film-card__role > span { overflow: hidden; display: block; }
+.film-card__role-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--white);
+}
+.film-card__cta {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.film-card:hover .film-card__role,
+.film-card:focus-visible .film-card__role {
+  grid-template-rows: 1fr 1fr;
+  opacity: 1;
+  margin-top: 6px;
+}
+.film-card__overlay { transition: background 0.25s ease; }
+.film-card:hover .film-card__overlay,
+.film-card:focus-visible .film-card__overlay {
+  background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.15) 100%);
+}
+.film-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+.film-card:focus-visible .film-card__imdb-badge { opacity: 1; }
+@media (hover: none) {
+  .film-card__role { grid-template-rows: 1fr 0fr; opacity: 1; margin-top: 4px; }
+  .film-card__cta { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-card, .film-card__role, .film-card__overlay { transition: none; }
 }
 
 /* ── As Seen On: equal 3-column grid ── */
@@ -1932,7 +1980,7 @@ button:focus:not(:focus-visible) { outline: none; }
 [data-theme="light"] .nav__links.open .nav__dropdown-link { color: #111; }
 
 /* About */
-[data-theme="light"] .about__bio { color: #555; }
+[data-theme="light"] .about__bio { color: #333; }
 [data-theme="light"] .show__card {
   border-color: rgba(0,0,0,0.1);
   background: #fff;

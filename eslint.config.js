@@ -15,6 +15,8 @@ module.exports = [
         TICKET_URLS:     'readonly', // utils.js
         resolveTicketUrl: 'readonly', // utils.js
         upcomingShows:   'readonly', // utils.js
+        trackLead:       'readonly', // utils.js
+        gtag:            'readonly', // analytics.js
         loadVisitCount:  'readonly', // utils.js
         COUNTER_CONFIG:  'readonly', // utils.js
       },
